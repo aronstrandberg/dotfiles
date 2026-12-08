@@ -35,15 +35,10 @@ in
       "starship.toml".source = "${repo}/starship/starship.toml";
       "bat/config".source = "${repo}/bat/config";
       "nvim".source = live "vim/.config/nvim";
-      # OpenCode's plugin scan skips a symlinked directory, so link the files into a real one.
-      "opencode/plugins/gh-prs" = {
-        source = "${repo}/opencode/plugins/gh-prs";
-        recursive = true;
-      };
-      "opencode/plugins/mpl" = {
-        source = "${repo}/opencode/plugins/mpl";
-        recursive = true;
-      };
+      # Link each plugin as one symlinked directory: OpenCode 2.4.3 discovers symlinked
+      # directories and silently drops a real directory whose entrypoint symlinks outside it.
+      "opencode/plugins/gh-prs".source = "${repo}/opencode/plugins/gh-prs";
+      "opencode/plugins/mpl".source = "${repo}/opencode/plugins/mpl";
       "opencode/skills/go-coding-standards".source = "${repo}/opencode/skills/go-coding-standards";
     };
 
