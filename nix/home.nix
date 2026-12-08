@@ -35,12 +35,23 @@ in
       "starship.toml".source = "${repo}/starship/starship.toml";
       "bat/config".source = "${repo}/bat/config";
       "nvim".source = live "vim/.config/nvim";
-      # Link each plugin as one symlinked directory: OpenCode 2.4.3 discovers symlinked
-      # directories and silently drops a real directory whose entrypoint symlinks outside it.
-      "opencode/plugins/gh-prs".source = "${repo}/opencode/plugins/gh-prs";
-      "opencode/plugins/mpl".source = "${repo}/opencode/plugins/mpl";
       "opencode/skills/go-coding-standards".source = "${repo}/opencode/skills/go-coding-standards";
     };
+
+    # Copy each OpenCode plugin as real files, matching opencode.sh on macOS.
+    # OpenCode 2.4.3 checks that the resolved entrypoint stays inside the lexical
+    # plugin directory; Bun resolves symlinks into /nix/store, so symlinked plugins
+    # (either directory links or recursive file links) are silently skipped.
+    home.activation.opencodePlugins = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      plugins_dir=${lib.escapeShellArg "${config.xdg.configHome}/opencode/plugins"}
+      run mkdir -p "$plugins_dir"
+      ${lib.concatMapStringsSep "\n" (name: ''
+        dest="$plugins_dir/${name}"
+        if [ -L "$dest" ]; then run rm -f "$dest"; fi
+        run ${lib.getExe pkgs.rsync} -rL --checksum --chmod=Du+rwx,Fu+rw --delete --exclude node_modules \
+          ${lib.escapeShellArg "${repo}/opencode/plugins/${name}/"} "$dest/"
+      '') [ "gh-prs" "mpl" ]}
+    '';
 
     xdg.dataFile."nushell/vendor/autoload/starship.nu".source = starshipNu;
 
