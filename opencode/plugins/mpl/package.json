@@ -8,7 +8,8 @@
   ],
   "type": "module",
   "exports": {
-    ".": "./dist/server.js"
+    ".": "./dist/server.js",
+    "./server": "./dist/server.js"
   },
   "scripts": {
     "build": "bun build src/index.ts --target=node --format=esm --external @opencode/plugin --outfile dist/server.js && cp node_modules/mpl/LICENSE dist/mpl-LICENSE && cp node_modules/mpl/THIRD_PARTY_NOTICES.md dist/mpl-THIRD_PARTY_NOTICES.md",
