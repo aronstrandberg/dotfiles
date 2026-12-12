@@ -35,6 +35,7 @@ in
       "starship.toml".source = "${repo}/starship/starship.toml";
       "bat/config".source = "${repo}/bat/config";
       "nvim".source = live "vim/.config/nvim";
+      "opencode/skills/engineering-philosophy".source = "${repo}/opencode/skills/engineering-philosophy";
       "opencode/skills/go-coding-standards".source = "${repo}/opencode/skills/go-coding-standards";
     };
 

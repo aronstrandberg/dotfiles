@@ -5,7 +5,7 @@ description: Correct-by-construction Go standards. Use for Go engineering or whe
 
 # Go Coding Standards
 
-Build **correct by construction**. A principle applies when the change introduces or alters the concern it governs. Apply it across the change’s full semantic surface—contracts, behavior, data flow, state, effects, and verification—but do not introduce machinery for absent concerns. Follow compatible project conventions, containing incompatible conventions at their seams rather than copying them inward.
+Build **correct by construction**. This skill specializes `engineering-philosophy` for Go. A principle applies when the change introduces or alters the concern it governs. Apply it across the change’s full semantic surface—contracts, behavior, data flow, state, effects, and verification—but do not introduce machinery for absent concerns. Follow compatible project conventions, containing incompatible conventions at their seams rather than copying them inward.
 
 ## Principles
 
