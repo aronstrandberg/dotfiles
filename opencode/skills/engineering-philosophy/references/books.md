@@ -59,7 +59,7 @@ Each source below owns a distinct engineering concern. Invoke the specific book 
   - What latent failure or eroded margin made this possible, beyond the immediate trigger?
   - Does our fix make the system safer when multiple things degrade at once, or only replay the last incident?
 
-## Observability, Operations, and Performance
+## Observability, Operations, Performance, and Debugging
 
 ### 8. *Observability Engineering* — Charity Majors, Liz Fong-Jones, George Miranda
 - **Governs:** Wide-event instrumentation, debugging unknown-unknowns, and observability-driven development.
@@ -84,23 +84,31 @@ Each source below owns a distinct engineering concern. Invoke the specific book 
   - Did the benchmark run under realistic concurrency, cache state, and resource limits?
   - Does the measured tail-latency or memory reduction justify the added code complexity?
 
+### 11. *Debugging* — David Agans
+- **Governs:** Systematic, evidence-driven root-cause investigation.
+- **Core ideas:** Follow the nine rules: understand the system, make it fail reliably, quit thinking and look at the primary evidence, divide and conquer, change one thing at a time, keep an audit trail, check the plug (basic assumptions), get a fresh view, and if you didn't fix it, it ain't fixed (prove the fix fails before and passes after).
+- **Review questions:**
+  - Have we actually reproduced the failure and inspected the primary artifact, or are we guessing from summaries?
+  - What falsifiable experiment narrows the search space in half?
+  - Did the reproducer fail before our fix and pass after it?
+
 ## Refactoring, Verification, and Formal Thinking
 
-### 11. *Refactoring* (2nd ed.) — Martin Fowler
+### 12. *Refactoring* (2nd ed.) — Martin Fowler
 - **Governs:** Safe, incremental structural change.
 - **Core ideas:** Make the change easy first (warning: this may be hard), then make the easy change. Keep behavior-preserving structural refactorings strictly separate from behavioral edits, in small verified steps.
 - **Review questions:**
   - Should the structural cleanup land in its own behavior-preserving diff first?
   - Can every step in this refactor be verified to change zero observable behavior?
 
-### 12. *Working Effectively with Legacy Code* — Michael Feathers
+### 13. *Working Effectively with Legacy Code* — Michael Feathers
 - **Governs:** Introducing seams and proving equivalence when changing messy existing code.
 - **Core ideas:** Find or create real seams so behavior can be pinned with characterization tests or equivalence harnesses before refactoring. Contain legacy mess at the seam rather than rewriting the world blindly.
 - **Review questions:**
   - What seam lets us test or differentially verify the existing behavior before we move code?
   - How do we prove the refactored code matches the old behavior on edge cases?
 
-### 13. *Software Engineering at Google* — Titus Winters, Tom Manshreck, Hyrum Wright
+### 14. *Software Engineering at Google* — Titus Winters, Tom Manshreck, Hyrum Wright
 - **Governs:** Long-term maintainability at scale, testing through public APIs, and change economics.
 - **Core ideas:** Software engineering is programming integrated over time. Hyrum's Law guarantees callers will depend on observable behavior. Favor real implementations and fakes over mocks, test behavior rather than implementation, keep diffs small and readable, and automate mechanical migrations.
 - **Review questions:**
@@ -108,21 +116,21 @@ Each source below owns a distinct engineering concern. Invoke the specific book 
   - Is this API surface minimal enough that Hyrum's Law won't trap us?
   - Can this convention be enforced automatically rather than by reviewer vigilance?
 
-### 14. *Unit Testing Principles, Practices, and Patterns* — Vladimir Khorikov
+### 15. *Unit Testing Principles, Practices, and Patterns* — Vladimir Khorikov
 - **Governs:** Evaluating test value, seams, and avoiding brittle mocks.
 - **Core ideas:** A good test balances four pillars: protection against regressions, resistance to refactoring, fast feedback, and maintainability. Separate complex logic from I/O (Humble Object = functional core / imperative shell) so core logic needs no mocks and boundary tests cover real integration seams.
 - **Review questions:**
   - Does this test assert observable outcomes through the public boundary, or mirror internal calls?
   - Are we mocking an internal collaborator because the core logic is tangled with I/O?
 
-### 15. *Property-Based Testing with PropEr, Erlang, and Elixir* — Fred Hebert
+### 16. *Property-Based Testing with PropEr, Erlang, and Elixir* — Fred Hebert
 - **Governs:** Thinking in invariants, generators, shrinking, and stateless/stateful properties.
 - **Core ideas:** Instead of hand-picking a few examples, state universal properties—roundtrips, idempotence, invariants, model/oracle equivalence, and stateful command sequences—and let fresh randomized runs shrink counterexamples to minimal bugs.
 - **Review questions:**
   - What universal invariant holds across *all* valid inputs here?
   - Are property tests drawing fresh seeds on every run so they actually explore the input space?
 
-### 16. *Specifying Systems* — Leslie Lamport
+### 17. *Specifying Systems* — Leslie Lamport
 - **Governs:** State-machine thinking, safety vs. liveness invariants, and formal specification.
 - **Core ideas:** Think above the code. State what the system *must never do* (safety) and *must eventually do* (liveness) as an abstract state machine before writing tricky concurrent or distributed code—using a readable specification tool such as Quint (or TLA+) to check invariants exhaustively.
 - **Review questions:**
